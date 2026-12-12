@@ -65,9 +65,10 @@ is about knowledge: a hypothesis tested on hardware, the cause of a bug, a settl
 - A fact that already exists in code is referenced by name, not copied by value — name the
   constant or the file; a value retyped into prose is a second copy, and it drifts.
 - A document must not contradict itself. Edited a status line — read the rest of the file.
-- Where a fact can be checked mechanically, a test checks it; a rule is not enough. Across 24
-  releases of one project, only the fact a CI test guarded survived — but a test cannot check
-  prose, so the rules above still need care.
+- Where a fact can be checked mechanically, a test checks it; where a rule allows no exceptions
+  (a green trunk, no force-push, no committed secrets), configuration enforces it — CI, branch
+  protection, hooks, secret scanning — and where it does not yet, propose it to the owner. In 24
+  releases of one project only the fact a CI test guarded survived; a test cannot check prose.
 - Create a document when first needed; do not pre-create empty files.
 
 ## 3. Order of work
@@ -92,7 +93,7 @@ The goal: the next agent can tell what was planned, what shipped and what is nex
 - Simulation is not a claim about hardware or security. Fakes exercise logic, not devices.
 - Close gaps with data, not reasoning. Do not put a property into an algorithm that is not in the confirmed facts: guessed changes have already produced wrong results.
 - Do not invent domain content — statute text, expert commentary, readings, constants.
-- Report the actual outcome. Tests failed — show the output. A step was skipped — say so. Work is blocked — finish the rest and name what was left undone.
+- Report the actual outcome with evidence — the command and its output, pass or fail. A step was skipped — say so. Work is blocked — finish the rest and name what was left undone.
 
 ## 5. Actions an agent does not take alone
 
@@ -154,6 +155,8 @@ Every project's rules carry a "Settled decisions" section: things decided delibe
 
 - Add dependencies, frameworks and infrastructure only as the adopted spec and the current stage
   require. Anything beyond the adopted stack, cloud services included, needs a settled decision.
+- Deliver what was asked, at the scope intended. If the ask looks mistaken or a better approach
+  exists, say so in a sentence and carry on as asked; never narrow, widen or recast the task silently.
 - Add or update tests alongside the code they cover.
 - Preserve unrelated work. Unrelated cleanup goes into `PLAN.md` as its own item.
 - UTF-8, LF line endings.
@@ -187,7 +190,7 @@ after each completed stage before starting the next. What he checks is in the pr
 
 Copied unchanged, and an update replaces it wholesale — so this goes in `CLAUDE.md`, never here:
 
-- Commands — build, tests, linter, formatter, and how to run a single test.
+- Commands — build, tests, linter, formatter, how to run a single test, and the check that says the work is done.
 - What the code does not show — misleading places, non-obvious couplings. Not the file layout:
   agents read the repository themselves.
 - Settled decisions, with reasons (§8).
