@@ -4,8 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
-The line above is an import: Claude Code does not read `AGENTS.md` by itself, so it pulls the
-rules into context at session start. Nothing from them is restated here — two copies drift.
+The line above is an import. Claude Code reads `AGENTS.md` on its own only where no `CLAUDE.md`
+exists; with this file present it reads this file alone, so the import is what brings the rules
+in. Nothing from them is restated here — two copies drift.
 
 ## What is different about this repository
 
