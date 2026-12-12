@@ -117,7 +117,7 @@ and record his decision in `JOURNAL`, so the next agent sees it was sanctioned, 
 
 Who deploys depends on **whether deployment needs manual work on the server**: a project that
 **deploys itself through CI** may be deployed by **any agent**; one that **needs manual work on
-the server** is deployed by **Watson only**, and other agents do not touch production.
+the server** is deployed only by **the agent that holds the server keys**; other agents do not touch production.
 
 - **If a push to the trunk means a production deploy, the project's rules say so.** There is no
   staging, which makes the green-trunk rule critical: a red commit is a broken production.
