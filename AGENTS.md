@@ -9,28 +9,23 @@ project-specific material goes in that project's `CLAUDE.md` — the [Appendix](
 - `CLAUDE.md`, `.github/copilot-instructions.md` and `GEMINI.md` never restate the
   rules. They hold an import of this file plus what the code does not show — commands,
   pitfalls, decisions, what is *not* here. Two copies drift, and the stale one gets followed.
-- Project rules extend this file; they never override it. A necessary departure is
-  stated with its reason under "Departures" in the project's `CLAUDE.md`; a silent one
-  is a mistake.
+- Project rules extend this file and never override it. A necessary departure goes, with its
+  reason, under "Departures" in the project's `CLAUDE.md`; a silent one is a mistake.
 - This file is copied unchanged and never appended to, so a repository's documentation checks
   must exclude it — it names files (`.github/copilot-instructions.md`) a project may lack.
 - If the owner asks otherwise on a task, that is his call — no rule broken, no change to this file.
 
 ## 1. Git
 
-- One working branch — the repository's trunk (`main`, or `master` in older
-  repositories; same thing). No branches, no pull requests.
-- Each completed logical step is its own commit, pushed immediately. Do not pile
-  work into one large commit or mix unrelated changes.
+- One working branch, the trunk (`main`, or `master` in older repositories). No branches, no pull requests.
+- Each completed logical step is its own commit, pushed immediately; never mix unrelated changes.
 - The trunk is always green. A commit that breaks the build, the tests or the linter does not go in.
-- A red trunk outranks your own task. Broke it yourself — fix it now. Someone else
-  broke it — tell the owner and get his go-ahead first, since another agent may be on
-  it already. Ask immediately: this comes before the work you arrived to do.
+- A red trunk outranks your own task. Broke it yourself — fix it now. Someone else broke it — get the
+  owner's go-ahead first, since another agent may be on it; ask at once, before your own work.
 - `git fetch` before starting — the local trunk may be behind another agent's work.
 - Before committing, run `git diff --check` and `git status` — no stray temp, generated or other agents' files.
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/),
-  in English: `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`, `ci:`, `test:`. Say what
-  and why; the message stands without the diff.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) in English (`feat:`,
+  `fix:`, `docs:`, `refactor:`, `chore:`, `ci:`, `test:`). Say what and why; the message stands without the diff.
 - Use plain git commands. The GitHub API is for reading only — statuses, logs, releases, artifacts.
 
 ## 2. Project documents
@@ -73,8 +68,7 @@ is about knowledge: a hypothesis tested on hardware, the cause of a bug, a settl
 
 ## 3. Order of work
 
-1. Read `AGENTS.md`, `HANDOFF.md`, `docs/STATUS.md`, `docs/PLAN.md` and the top of
-   `docs/JOURNAL.md`.
+1. Read `AGENTS.md`, `HANDOFF.md`, `docs/STATUS.md`, `docs/PLAN.md` and the top of `docs/JOURNAL.md`.
 2. Write down the intent before the code — the action in `docs/PLAN.md` as
    `[ ]`/`[~]`, the reasoning in `docs/WORKLOG.md`. Commit that separately, before
    touching code: a docs-only commit is always green.
@@ -145,8 +139,7 @@ commit (a revert is ordinary; the bad one stays in history, §5); then record in
 
 Every project's rules carry a "Settled decisions" section: things decided deliberately that look like mistakes to a fresh pair of eyes.
 
-- Each decision is recorded with its reason. The reason is mandatory — without it the next
-  agent clears the decision away as junk.
+- Each decision is recorded with its reason; without one the next agent clears it away as junk.
 - An agent never reopens these on its own initiative. Only the owner reverses them.
 - Closed topics belong here too. Do not raise them again unasked.
 - Durable architectural decisions become ADRs under `docs/decisions/` where a project needs it.
