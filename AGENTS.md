@@ -7,8 +7,8 @@ project-specific material goes in that project's `CLAUDE.md` — the [Appendix](
 
 - `AGENTS.md` is the single source of rules, read by every agent: Claude Code, Codex, Copilot, Gemini.
 - `CLAUDE.md`, `.github/copilot-instructions.md` and `GEMINI.md` never restate the
-  rules. They hold an import of this file plus a map of the code — architecture, commands,
-  pitfalls, what is *not* here. Two copies drift, and the stale one gets followed.
+  rules. They hold an import of this file plus what the code does not show — commands,
+  pitfalls, decisions, what is *not* here. Two copies drift, and the stale one gets followed.
 - Project rules extend this file; they never override it. A necessary departure is
   stated with its reason under "Departures" in the project's `CLAUDE.md`; a silent one
   is a mistake.
@@ -56,7 +56,6 @@ is about knowledge: a hypothesis tested on hardware, the cause of a bug, a settl
 - `STATUS` and `HANDOFF` do not update themselves. Checked or changed the real state — reconcile them in the same session.
 - Overwrite another agent's `HANDOFF` entry only once that work is finished. Unfinished work
   is never erased — carrying it is why the file exists. Cannot tell? Treat it as unfinished.
-- What is not written down was not started.
 - When code and documentation disagree, fix the documentation in the same change.
 - State lives only in `STATUS`, `HANDOFF` and the project's defect list where it keeps one.
   `ROADMAP`, `PLAN`, `CLAUDE.md`, `README` and design documents say how it is built and why, never
@@ -116,8 +115,8 @@ and record his decision in `JOURNAL`, so the next agent sees it was sanctioned, 
 ## 6. Deployment
 
 Who deploys depends on whether deployment needs manual work on the server: a project that
-deploys itself through CI may be deployed by any agent; one that needs manual work on
-the server is deployed only by the agent that holds the server keys; other agents do not touch production.
+deploys itself through CI may be deployed by any agent; one that needs manual work on the server
+is deployed only by the agent that holds the server keys; other agents do not touch production.
 
 - If a push to the trunk means a production deploy, the project's rules say so. There is no
   staging, which makes the green-trunk rule critical: a red commit is a broken production.
@@ -153,7 +152,6 @@ Every project's rules carry a "Settled decisions" section: things decided delibe
 
 ## 9. Scope and style of changes
 
-- Prefer clear, boring, maintainable solutions over speculative abstractions.
 - Add dependencies, frameworks and infrastructure only as the adopted spec and the current stage
   require. Anything beyond the adopted stack, cloud services included, needs a settled decision.
 - Add or update tests alongside the code they cover.
@@ -171,16 +169,14 @@ Every project's rules carry a "Settled decisions" section: things decided delibe
 
 ## 11. Working alongside other agents
 
-Several agents may work in a repository at once, and any session can be interrupted, so keep
-changes narrow and independently reviewable and keep every task resumable — the state of
-unfinished work belongs in `HANDOFF.md` (§2). Roles may be split; the project's rules say so.
+Several agents may work in a repository at once, and any session can be interrupted — small
+pushed commits (§1) and `HANDOFF.md` (§2) exist for this. Roles may be split; the project's rules say so.
 
 ## 12. Environment
 
-- The environment is ephemeral. Redo the GitHub access setup each session if it does not persist.
-- The proxy returns HTTP 403 on some writes — pushing a tag, deleting a branch, writing through
-  the REST API. Policy, not a failure: do not work around it, report it. Where it is genuinely
-  needed, a workflow performs it.
+- The environment is ephemeral: work that is not pushed is lost with the session.
+- A write the environment refuses by policy — an HTTP 403 from the proxy, say — is not a failure
+  to work around: report it. Where the write is genuinely needed, a workflow performs it.
 
 ## 13. Owner review
 
@@ -192,7 +188,8 @@ after each completed stage before starting the next. What he checks is in the pr
 Copied unchanged, and an update replaces it wholesale — so this goes in `CLAUDE.md`, never here:
 
 - Commands — build, tests, linter, formatter, and how to run a single test.
-- Map of the code — architecture, entry points, non-obvious couplings.
+- What the code does not show — misleading places, non-obvious couplings. Not the file layout:
+  agents read the repository themselves.
 - Settled decisions, with reasons (§8).
 - Departures from this file, with reasons (§0).
 - Version discipline — where the version lives and what changes with it.
