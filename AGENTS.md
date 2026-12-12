@@ -146,10 +146,16 @@ Every project's rules carry a "Settled decisions" section: things decided delibe
 
 ## 9. Scope and style of changes
 
-- Add dependencies, frameworks and infrastructure only as the adopted spec and the current stage
-  require. Anything beyond the adopted stack, cloud services included, needs a settled decision.
+- Reuse before you write: what the codebase, the standard library and the installed dependencies
+  already offer comes first. Add dependencies, frameworks and infrastructure only as the adopted
+  spec and the current stage require, never for a few lines; anything beyond the adopted stack,
+  cloud services included, needs a settled decision.
 - Deliver what was asked, at the scope intended. If the ask looks mistaken or a better approach
   exists, say so in a sentence and carry on as asked; never narrow, widen or recast the task silently.
+- Build nothing nobody asked for: no abstraction, option, configuration or code "for later".
+- Restraint never cuts safety: keep validation at trust boundaries, error handling that prevents
+  data loss, security and accessibility. Code you move or merge keeps its checks.
+- Fix a bug at its root: find every caller of the code you touch, then fix the cause once, where it lives.
 - Add or update tests alongside the code they cover.
 - Preserve unrelated work. Unrelated cleanup goes into `PLAN.md` as its own item.
 - UTF-8, LF line endings.
