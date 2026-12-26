@@ -178,7 +178,7 @@ pushed commits (§1) and `HANDOFF.md` (§2) exist for this. Roles may be split; 
 
 - The environment is ephemeral: work that is not pushed is lost with the session.
 - A write the environment refuses by policy — an HTTP 403 from the proxy, say — is not a failure
-  to work around: report it. Where the write is genuinely needed, a workflow performs it.
+  to work around: report it. Whether a workflow performs it instead is the owner's decision.
 
 ## 13. Owner review
 
