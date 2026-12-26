@@ -70,7 +70,7 @@ is about knowledge: a hypothesis tested on hardware, the cause of a bug, a settl
 
 ## 3. Order of work
 
-1. Read `AGENTS.md`, `HANDOFF.md`, `docs/STATUS.md`, `docs/PLAN.md` and the top of `docs/JOURNAL.md`.
+1. Read `AGENTS.md`, the project's `CLAUDE.md`, `HANDOFF.md`, `docs/STATUS.md`, `docs/PLAN.md` and the top of `docs/JOURNAL.md`.
 2. Write down the intent before the code — the action in `docs/PLAN.md` as `[ ]`/`[~]`, the reasoning
    in `docs/WORKLOG.md`. Commit that separately, before touching code: a docs-only commit is always green.
 3. Do the work.
