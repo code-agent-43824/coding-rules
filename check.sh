@@ -47,12 +47,16 @@ done
 echo "4. install.sh"
 if bash -n install.sh 2>/dev/null; then ok "синтаксис"; else bad "синтаксис"; fi
 
-slug=$(git remote get-url origin 2>/dev/null \
-  | sed -nE 's#.*github\.com[:/]([^/]+/[^/]+?)(\.git)?/?$#\1#p')
-if [ -n "$slug" ]; then
-  grep -q "$slug" install.sh && ok "url ведёт на $slug" || bad "url в install.sh не на $slug"
+origin=$(git remote get-url origin 2>/dev/null)
+if [[ $origin =~ (^|[/:@])github\.com[:/]([^/]+/[^/]+)/?$ ]]; then
+  slug=${BASH_REMATCH[2]%.git}
+  if grep '^RAW_URL=' install.sh | grep -Fq "https://raw.githubusercontent.com/$slug/"; then
+    ok "url ведёт на $slug"
+  else
+    bad "url в install.sh не на $slug"
+  fi
 else
-  skip "origin не задан — url не сверить"
+  skip "нет origin на GitHub — url не сверить"
 fi
 
 tmp=$(mktemp -d)
